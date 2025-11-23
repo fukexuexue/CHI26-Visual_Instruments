@@ -1,0 +1,126 @@
+
+/* 强制固定图标大小，避免刷新时抖动 */
+.ql-toolbar .ql-formats button svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* 避免 Quill 在加载前应用默认动画或大小 */
+.ql-toolbar button,
+.ql-toolbar .ql-picker-label,
+.ql-toolbar .ql-picker-options {
+    transition: none !important;
+}
+.ql-toolbar.ql-snow {
+    border: 0px solid #D9D9D9;
+    border-bottom: 1px solid #D9D9D9;
+}
+.ql-snow .ql-picker-label{
+    font-size: 12px;
+    padding: 0 !important;
+}
+.ql-toolbar.ql-snow .ql-picker-options{
+    box-shadow:none !important;
+}
+.ql-active{
+    background: rgba(155, 144, 194, 0.64) !important;
+    color: #000 !important;
+    stroke: #000000  !important;
+}
+.ql-active .ql-stroke{
+    stroke: #000000 !important;
+}
+.ql-active .ql-fill{
+    fill: #000000 !important;
+}
+
+
+
+/* 自定义工具栏 */
+.custom-toolbar {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    background-color: white;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+.custom-toolbar {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    background-color: white;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+.toolbar-group {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    z-index: 2;
+}
+.tool-select {
+    border: 0.5px solid #000000;
+    border-radius: 4px;
+    background: white;
+    box-shadow: 0 0px 4px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+
+
+    /* 统一 button 样式保持不变 */
+.tool-btn {
+    border: 0.5px solid #000000 !important;
+    border-radius: 4px;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+.tool-btn:hover {
+    background: rgba(155, 144, 194, 0.24) !important;
+    color: #000 !important;
+}
+
+
+
+/* 编辑器整体容器 */
+.custom-quill {
+    height: 100px;
+    flex: 1 1 auto;         /* 填满剩余空间 */
+    display: flex;
+    flex-direction: column;
+    min-height: 0;          /* 关键，防止撑破flex父容器 */
+}
+
+/* quill-container 高度填满，滚动 */
+.custom-quill .ql-container {
+    flex: 1 1 auto;
+    overflow-y: auto !important;   /* 纵向滚动 */
+    border: none !important;
+    min-height: 0;
+}
+
+/* 编辑区文本 */
+.custom-quill .ql-editor {
+    padding: 12px 12px 12px 12px;
+    line-height: 1.6;
+    font-size: 14px;           /* 这里改成 font-size */
+    min-height: 0;
+}
+
+
+/* placeholder 样式 */
+.custom-quill .ql-editor.ql-blank::before {
+    font-style: italic;
+    color: #999;
+}
+.ql-editor ol li:not(.ql-direction-rtl), .ql-editor ul li:not(.ql-direction-rtl) {
+    padding-left: 0em;
+}
+

@@ -1,0 +1,197 @@
+
+/* 通用样式 */
+button {
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 0px 4px rgba(0, 0, 0, 0.15);
+    border: none;
+}
+
+/* 黑底按钮 */
+.black-button {
+    background-color: #000;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 100px;
+    height: 32px;
+}
+
+.black-button:active {
+    background-color: #D3D3D3;
+}
+
+/* 白底黑框按钮 */
+.white-button {
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #000;
+    padding: 4px 16px;
+    border-radius: 100px;
+    height: 32px;
+}
+
+.white-button:active {
+    background-color: #D3D3D3;
+}
+
+/* 黑白按钮内部 icon 和文字间距 */
+.black-button > .icon,
+.white-button > .icon {
+    margin-right: 8px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Tool Button */
+.tool-button {
+    background-color: #fff;
+    border: 1px solid #000;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.tool-button:hover {
+    background-color: rgba(155, 144, 194, 0.24);
+}
+
+.tool-button:active {
+    background-color: rgba(155, 144, 194, 0.95);
+}
+.tool-button.active {
+    background-color: rgba(155, 144, 194, 0.64);
+    color: #fff;
+    border-color: #000;
+}
+
+/* Icon in tool-button */
+.tool-button .icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.tool-button-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 气泡主体 */
+.custom-tooltip {
+    position: absolute;
+    bottom: 125%;
+    background-color: white;
+    color: black;
+    /*border: 1px solid black;*/
+    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    padding: 6px 12px;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: bolder;
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* 黑色边框三角形（底层） */
+.custom-tooltip::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 7px solid #ffffff;
+}
+
+/*!* 白色主体三角形（上层） *!*/
+/*.custom-tooltip::after {*/
+/*    content: "";*/
+/*    position: absolute;*/
+/*    top: calc(100% - 0.9px); !* 微调，避免边缘毛刺 *!*/
+/*    left: 50%;*/
+/*    transform: translateX(-50%);*/
+/*    border-left: 7px solid transparent;*/
+/*    border-right: 7px solid transparent;*/
+/*    border-top: 7px solid white;*/
+/*}*/
+
+
+/* 显示 tooltip 时机：按钮 hover 时 */
+.tool-button-wrapper:hover .custom-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+
+
+/* modal */
+.modal-overlay {
+               position: fixed;
+               top: 0;
+               left: 0;
+               width: 100vw;
+               height: 100vh;
+               background-color: rgba(0, 0, 0, 0.24);
+               backdrop-filter: blur(2px);
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               z-index: 999;
+           }
+
+.modal-box {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid black;
+    padding: 24px;
+    width: 480px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.modal-box h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.modal-box hr {
+    border: none;
+    border-top: 1px solid #D9D9D9;
+    margin: 8px 0 24px;
+}
+
+.modal-box p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+}

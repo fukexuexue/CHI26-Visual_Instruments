@@ -1,0 +1,50 @@
+.canvas-wrapper {
+    display: flex;
+    height: 100%;
+    position: relative;
+}
+
+/* Toolbar inside Canvas */
+
+.canvas-toolbar-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    z-index: 100!important;
+}
+
+.canvas-toolbar {
+    width: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0;
+    gap: 12px;
+    border: 1px solid #D9D9D9;
+    background-color: white;
+    border-radius: 8px;
+}
+
+
+.canvas-toolbar .tool {
+    width: 24px;
+    height: 24px;
+    background-color: #D9D9D9;
+    border-radius: 4px;
+}
+
+.canvas-toolbar hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid #999;
+    margin: 12px 0 0px 0;
+}
+
+.canvas-area{
+    height: calc(100vh - 128px);
+    width: 100%;
+    z-index: 1!important;
+}
+
